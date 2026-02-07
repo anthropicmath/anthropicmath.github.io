@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Matematik Yardımcısı</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:0; }
+    .container { max-width:800px; margin:40px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    h1 { text-align:center; }
+    textarea { width:100%; min-height:120px; padding:10px; font-size:16px; }
+    button { margin-top:10px; padding:10px 20px; font-size:16px; cursor:pointer; }
+    .answer { margin-top:20px; padding:15px; background:#eef; border-radius:6px; white-space:pre-wrap; }
+    footer { text-align:center; margin-top:20px; font-size:12px; color:#666; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🤖 AI Matematik Yardımcısı</h1>
+    <p>Anlayamadığın matematik sorusunu yaz, AI sana adım adım çözüm üretsin.</p>
+
+    <textarea id="question" placeholder="Örnek: x^2 - 5x + 6 = 0 denklemini çöz"></textarea>
+    <button onclick="askAI()">Soruyu Çöz</button>
+
+    <div id="answer" class="answer" style="display:none;"></div>
+
+    <footer>
+      GitHub Pages üzerinde çalışan demo – API anahtarı gizli olmalıdır.
+    </footer>
+  </div>
+
+  <script>
+    async function askAI() {
+      const question = document.getElementById('question').value.trim();
+      const answerDiv = document.getElementById('answer');
+
+      if (!question) {
+        alert('Lütfen bir soru gir.');
+        return;
+      }
+
+      answerDiv.style.display = 'block';
+      answerDiv.textContent = 'AI düşünüyor...';
+
+      /*
+        ⚠️ ÖNEMLİ:
+        GitHub Pages statik olduğu için API anahtarı BURAYA KONMAZ.
+        Gerçek kullanımda bir backend (Node.js, Vercel, Netlify Function vb.) gerekir.
+        Aşağıdaki kısım DEMO / MOCK cevap içindir.
+      */
+
+      // Demo cevap (test doğrulaması için)
+      await new Promise(r => setTimeout(r, 1200));
+      answerDiv.textContent = 'Örnek Çözüm:\n\nx^2 - 5x + 6 = 0\n(x-2)(x-3)=0\nÇözümler: x=2 ve x=3';
+    }
+  </script>
+</body>
+</html>
